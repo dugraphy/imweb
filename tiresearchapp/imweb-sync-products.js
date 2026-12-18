@@ -276,7 +276,8 @@ function parseDotGrade(title) {
   return `DOT${m[1]}`;
 }
 
-async function updateGithubSecret(name, value, maxAttempts = 3) {
+
+async function updateGithubSecret(name, value, maxAttempts = 6) {
   if (!GH_PAT || !GITHUB_REPOSITORY) {
     console.log('GH_PAT 또는 GITHUB_REPOSITORY가 없어 시크릿 자동 갱신은 건너뜁니다.');
     return false;
@@ -314,7 +315,7 @@ async function updateGithubSecret(name, value, maxAttempts = 3) {
       const retryable = !err.status || err.status >= 500 || err.status === 429;
       console.error(`시크릿 자동 갱신 실패 (시도 ${attempt}/${maxAttempts}): ${err.message}`);
       if (!retryable || attempt === maxAttempts) return false;
-      await sleep(2000 * attempt);
+      await sleep(Math.min(5000 * 2 ** (attempt - 1), 60000));
     }
   }
   return false;
