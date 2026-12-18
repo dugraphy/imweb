@@ -4,7 +4,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-imweb
+  group: sync-products
   cancel-in-progress: false
 
 on:
